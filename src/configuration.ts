@@ -2,11 +2,12 @@ import { Configuration, App } from '@midwayjs/core';
 import koa from '@midwayjs/koa';
 import validate from '@midwayjs/validate';
 import info from '@midwayjs/info';
-// import { DefaultErrorFilter } from './filter/default.filter.js';
-// import { NotFoundFilter } from './filter/notfound.filter.js';
-import { ReportMiddleware } from './middleware/report.middleware.js';
-import DefaultConfig from './config/config.default.js';
-import UnittestConfig from './config/config.unittest.js';
+// import { DefaultErrorFilter } from './filter/default.filter';
+// import { NotFoundFilter } from './filter/notfound.filter';
+import { ReportMiddleware } from './middleware/report.middleware';
+import DefaultConfig from './config/config.default';
+import UnittestConfig from './config/config.unittest';
+import swagger from '@midwayjs/swagger';
 
 @Configuration({
   imports: [
@@ -16,6 +17,7 @@ import UnittestConfig from './config/config.unittest.js';
       component: info,
       enabledEnvironment: ['local'],
     },
+    swagger,
   ],
   importConfigs: [
     {
